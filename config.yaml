@@ -1,0 +1,18 @@
+model:
+  name_or_path: "Qwen/Qwen2.5-3B-Instruct"
+  device: "cuda"
+  torch_dtype: "float16"        # Fast and efficient on Kaggle GPUs
+  max_new_tokens: 64
+  temperature: 0.0
+
+data:
+  dataset_name: "rajpurkar/squad"
+  subset: "plain_text"
+  split: "validation"
+  max_samples: 100              # You can safely increase this on a GPU!
+
+detection:
+  entropy_threshold: 0.45
+  confidence_threshold: 0.75
+  nli_model: "cross-encoder/nli-deberta-v3-small"
+  semantic_similarity_threshold: 0.65
